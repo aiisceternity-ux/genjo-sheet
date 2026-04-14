@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>現状整理シート｜AI実践スクール</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    background: #f0f4f8;
+    color: #2d3748;
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #0d9488, #0891b2);
+    color: #fff;
+    padding: 32px 32px 24px;
+  }
+  .header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .header p {
+    font-size: 14px;
+    opacity: 0.9;
+  }
+  .steps-bar {
+    display: flex;
+    background: #e6fffa;
+    padding: 12px 24px;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+    color: #0d9488;
+    font-weight: 600;
+    flex-wrap: wrap;
+  }
+  .steps-bar .step {
+    background: #fff;
+    border: 2px solid #0d9488;
+    border-radius: 20px;
+    padding: 4px 14px;
+    white-space: nowrap;
+  }
+  .steps-bar .step.active {
+    background: #0d9488;
+    color: #fff;
+  }
+  .steps-bar .arrow { font-size: 18px; }
+  .form-body { padding: 28px 32px 32px; }
+  .section {
+    margin-bottom: 32px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: #f7fafc;
+    padding: 14px 20px;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-num {
+    background: #0d9488;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .section-title { font-weight: 700; font-size: 16px; }
+  .section-body { padding: 20px; }
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #4a5568;
+  }
+  .field label .hint {
+    font-weight: 400;
+    color: #a0aec0;
+    font-size: 12px;
+    margin-left: 4px;
+  }
+  .field input[type="text"],
+  .field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    background: #fafcfe;
+  }
+  .field input[type="text"]:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: #0d9488;
+    background: #fff;
+  }
+  .field textarea { resize: vertical; min-height: 60px; }
+  .ranked-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .ranked-item:last-child { margin-bottom: 0; }
+  .rank-badge {
+    background: #e6fffa;
+    color: #0d9488;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+  .ranked-inputs { flex: 1; }
+  .ranked-inputs input,
+  .ranked-inputs textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    background: #fafcfe;
+    margin-bottom: 6px;
+  }
+  .ranked-inputs input:focus,
+  .ranked-inputs textarea:focus {
+    outline: none;
+    border-color: #0d9488;
+    background: #fff;
+  }
+  .ranked-inputs .sub-label {
+    font-size: 11px;
+    color: #a0aec0;
+    margin-bottom: 2px;
+  }
+  .checkbox-group { display: flex; flex-wrap: wrap; gap: 10px; }
+  .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+    font-size: 14px;
+    cursor: pointer;
+    background: #f7fafc;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 2px solid #e2e8f0;
+    transition: all 0.2s;
+  }
+  .checkbox-group label:hover { border-color: #0d9488; }
+  .checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0d9488;
+  }
+  .hope-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .hope-row:last-child { margin-bottom: 0; }
+  .hope-label {
+    background: #0d9488;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .hope-label.second { background: #64748b; }
+  .hope-row input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fafcfe;
+  }
+  .hope-row input:focus {
+    outline: none;
+    border-color: #0d9488;
+    background: #fff;
+  }
+  .btn-area {
+    text-align: center;
+    margin-top: 32px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 14px 36px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: #0d9488;
+    color: #fff;
+  }
+  .btn-primary:hover { background: #0f766e; transform: translateY(-1px); }
+  .btn-secondary {
+    background: #fff;
+    color: #0d9488;
+    border: 2px solid #0d9488;
+  }
+  .btn-secondary:hover { background: #e6fffa; }
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1a202c;
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 0.4s;
+    z-index: 100;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .output-preview {
+    display: none;
+    margin-top: 24px;
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .output-preview h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #0d9488;
+  }
+  .output-preview pre {
+    background: #1a202c;
+    color: #e2e8f0;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  .footer-note {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #a0aec0;
+    border-top: 1px solid #e2e8f0;
+  }
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .form-body { padding: 18px 16px 24px; }
+    .header { padding: 24px 16px 18px; }
+    .header h1 { font-size: 20px; }
+    .steps-bar { padding: 10px 12px; font-size: 11px; }
+    .steps-bar .step { padding: 3px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>現状整理シート</h1>
+    <p>事業分析・AI導入のための基盤データ収集</p>
+  </div>
+
+  <div class="steps-bar">
+    <div class="step">STEP 1 資料アップロード</div>
+    <div class="arrow">▶</div>
+    <div class="step active">STEP 2 このシートを記入</div>
+    <div class="arrow">▶</div>
+    <div class="step">STEP 3 AIに提案を聞く</div>
+  </div>
+
+  <div class="form-body">
+
+    <!-- セクション1 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title">事業の現状（売上・スタッフ数・主要業務）</div>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>売上規模 <span class="hint">例：月商約200万円</span></label>
+          <input type="text" id="revenue" placeholder="ざっくりでOK（例：月商300万円）">
+        </div>
+        <div class="field">
+          <label>スタッフ数 <span class="hint">パート・アルバイト含む</span></label>
+          <input type="text" id="staff" placeholder="例：5名（正社員3名、パート2名）">
+        </div>
+        <div class="field">
+          <label>主要業務内容 <span class="hint">何で売上を作っているか</span></label>
+          <textarea id="business" rows="2" placeholder="例：まつげエクステ施術、アイブロウ施術、物販"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- セクション2 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title">一番時間を取られている業務TOP3</div>
+      </div>
+      <div class="section-body">
+        <p style="font-size:13px;color:#718096;margin-bottom:14px;">「これに時間かかってるな...」と感じる業務を3つ書いてください。時間の目安も添えると◎</p>
+        <div class="ranked-item">
+          <div class="rank-badge">1</div>
+          <div class="ranked-inputs">
+            <input type="text" id="time1" placeholder="例：予約の電話対応とスケジュール調整（1日30分〜1時間）">
+          </div>
+        </div>
+        <div class="ranked-item">
+          <div class="rank-badge">2</div>
+          <div class="ranked-inputs">
+            <input type="text" id="time2" placeholder="例：SNSの投稿作成（週3回、1回30分）">
+          </div>
+        </div>
+        <div class="ranked-item">
+          <div class="rank-badge">3</div>
+          <div class="ranked-inputs">
+            <input type="text" id="time3" placeholder="例：月末の売上集計と報告書作成（月末に丸1日）">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- セクション3 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-title">繰り返し発生する定型業務TOP3</div>
+      </div>
+      <div class="section-body">
+        <p style="font-size:13px;color:#718096;margin-bottom:14px;">毎日・毎週・毎月、同じパターンで繰り返しやっている業務を3つ書いてください</p>
+        <div class="ranked-item">
+          <div class="rank-badge">1</div>
+          <div class="ranked-inputs">
+            <input type="text" id="routine1" placeholder="例：予約前日のリマインドLINE送信（毎日）">
+          </div>
+        </div>
+        <div class="ranked-item">
+          <div class="rank-badge">2</div>
+          <div class="ranked-inputs">
+            <input type="text" id="routine2" placeholder="例：営業終了後の売上データ入力（毎日）">
+          </div>
+        </div>
+        <div class="ranked-item">
+          <div class="rank-badge">3</div>
+          <div class="ranked-inputs">
+            <input type="text" id="routine3" placeholder="例：仕入れ先への定期発注（毎週月曜）">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- セクション4 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-title">AI化したい業務の優先順位</div>
+      </div>
+      <div class="section-body">
+        <p style="font-size:13px;color:#718096;margin-bottom:14px;">上で書いた業務の中から「AIに任せたい！」と思う順に3つ選んでください</p>
+        <div class="ranked-item">
+          <div class="rank-badge">1</div>
+          <div class="ranked-inputs">
+            <input type="text" id="ai1" placeholder="例：予約リマインドの自動送信">
+            <div class="sub-label">↑選んだ理由（任意）</div>
+            <input type="text" id="ai1r" placeholder="例：毎日やっていて完全に定型文だから">
+          </div>
+        </div>
+        <div class="ranked-item">
+          <div class="rank-badge">2</div>
+          <div class="ranked-inputs">
+            <input type="text" id="ai2" placeholder="例：Instagram投稿文の自動作成">
+            <div class="sub-label">↑選んだ理由（任意）</div>
+            <input type="text" id="ai2r" placeholder="例：写真を選ぶだけにしたいから">
+          </div>
+        </div>
+        <div class="ranked-item">
+          <div class="rank-badge">3</div>
+          <div class="ranked-inputs">
+            <input type="text" id="ai3" placeholder="例：月次売上レポートの自動生成">
+            <div class="sub-label">↑選んだ理由（任意）</div>
+            <input type="text" id="ai3r" placeholder="例：毎月同じ作業の繰り返しで無駄に感じるから">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- セクション5 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <div class="section-title">Day2で実装したいシステム（第1希望・第2希望）</div>
+      </div>
+      <div class="section-body">
+        <p style="font-size:13px;color:#718096;margin-bottom:14px;">明日のDay2で実際に作ってみたいシステムを選んでください。決められない場合は空欄でもOK！</p>
+        <div class="hope-row">
+          <div class="hope-label">第1希望</div>
+          <input type="text" id="hope1" placeholder="例：LINE予約リマインド自動送信">
+        </div>
+        <div class="hope-row">
+          <div class="hope-label second">第2希望</div>
+          <input type="text" id="hope2" placeholder="例：Instagram投稿文の自動生成">
+        </div>
+      </div>
+    </div>
+
+    <!-- 利用ツール -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">+</div>
+        <div class="section-title">現在使っているツール（当てはまるものをチェック）</div>
+      </div>
+      <div class="section-body">
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="tool_line"> LINE公式アカウント</label>
+          <label><input type="checkbox" id="tool_ig"> Instagram</label>
+          <label><input type="checkbox" id="tool_sheet"> Googleスプレッドシート</label>
+          <label><input type="checkbox" id="tool_notion"> Notion</label>
+          <label><input type="checkbox" id="tool_paper"> 紙の台帳・ノート</label>
+          <label><input type="checkbox" id="tool_hotpepper"> ホットペッパー</label>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label>その他のツール <span class="hint">あれば自由に記入</span></label>
+          <input type="text" id="tool_other" placeholder="例：Square、STORES、Canva">
+        </div>
+      </div>
+    </div>
+
+    <!-- ボタン -->
+    <div class="btn-area">
+      <button class="btn btn-primary" onclick="copyToClipboard()">NotebookLM用にコピー</button>
+      <button class="btn btn-secondary" onclick="togglePreview()">プレビューを見る</button>
+    </div>
+
+    <!-- プレビュー -->
+    <div class="output-preview" id="preview">
+      <h3>NotebookLMのメモに貼り付ける内容：</h3>
+      <pre id="previewText"></pre>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    AI実践スクール｜ISC Eternity
+  </div>
+</div>
+
+<div class="toast" id="toast">コピーしました！NotebookLMの「メモ」に貼り付けてください</div>
+
+<script>
+function generateText() {
+  const v = id => document.getElementById(id).value.trim();
+  const c = id => document.getElementById(id).checked;
+
+  const tools = [];
+  if (c('tool_line')) tools.push('LINE公式アカウント');
+  if (c('tool_ig')) tools.push('Instagram');
+  if (c('tool_sheet')) tools.push('Googleスプレッドシート');
+  if (c('tool_notion')) tools.push('Notion');
+  if (c('tool_paper')) tools.push('紙の台帳・ノート');
+  if (c('tool_hotpepper')) tools.push('ホットペッパー');
+  if (v('tool_other')) tools.push(v('tool_other'));
+
+  let text = `【現状整理シート】
+
+■ 1. 事業の現状
+・売上規模：${v('revenue') || '（未記入）'}
+・スタッフ数：${v('staff') || '（未記入）'}
+・主要業務内容：${v('business') || '（未記入）'}
+
+■ 2. 一番時間を取られている業務TOP3
+1. ${v('time1') || '（未記入）'}
+2. ${v('time2') || '（未記入）'}
+3. ${v('time3') || '（未記入）'}
+
+■ 3. 繰り返し発生する定型業務TOP3
+1. ${v('routine1') || '（未記入）'}
+2. ${v('routine2') || '（未記入）'}
+3. ${v('routine3') || '（未記入）'}
+
+■ 4. AI化したい業務の優先順位
+1. ${v('ai1') || '（未記入）'}${v('ai1r') ? '（理由：' + v('ai1r') + '）' : ''}
+2. ${v('ai2') || '（未記入）'}${v('ai2r') ? '（理由：' + v('ai2r') + '）' : ''}
+3. ${v('ai3') || '（未記入）'}${v('ai3r') ? '（理由：' + v('ai3r') + '）' : ''}
+
+■ 5. Day2で実装したいシステム
+・第1希望：${v('hope1') || '（未記入）'}
+・第2希望：${v('hope2') || '（未記入）'}
+
+■ 利用中のツール
+${tools.length > 0 ? tools.map(t => '・' + t).join('\n') : '・（未選択）'}`;
+
+  return text;
+}
+
+function copyToClipboard() {
+  const text = generateText();
+  navigator.clipboard.writeText(text).then(() => {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  });
+}
+
+function togglePreview() {
+  const preview = document.getElementById('preview');
+  if (preview.style.display === 'block') {
+    preview.style.display = 'none';
+  } else {
+    document.getElementById('previewText').textContent = generateText();
+    preview.style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>
